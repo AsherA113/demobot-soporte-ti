@@ -316,3 +316,51 @@ válida. No manipules el archivo SQLite ni elimines el estado para forzar envío
 
 Para empezar: `01_instalar.bat` → completar `.env` y la hoja →
 `02_verificar.bat` → `03_iniciar.bat`.
+
+## 12. Piloto en un servidor Ubuntu
+
+Usa una VM Ubuntu 24.04 con acceso SSH y salida HTTPS. Si usas SMTP con
+STARTTLS, verifica que la VM también llegue al servidor de correo por el
+puerto configurado, por ejemplo `smtp.gmail.com:587`. Telegram se consulta
+por long polling. Mantén una sola instancia por token y prepara un bot, una
+hoja, un buzón y credenciales propios para el piloto.
+
+Desde la cuenta administradora de la VM, con acceso de lectura al repositorio
+privado por SSH:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y git python3-venv
+sudo useradd --system --user-group --no-create-home --shell /usr/sbin/nologin demobot
+sudo install -d -m 0755 -o "$(id -un)" -g "$(id -gn)" /opt/demobot
+git clone git@github.com:AsherA113/demobot-soporte-ti.git /opt/demobot
+cd /opt/demobot
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+sudo install -d -m 0750 -o root -g demobot /etc/demobot
+sudo install -d -m 0700 -o demobot -g demobot /var/lib/demobot
+sudo test -e .env || sudo install -m 0640 -o root -g demobot .env.example .env
+sudoedit /opt/demobot/.env
+```
+
+Completa `.env` con los valores del piloto y fija
+`GOOGLE_SERVICE_ACCOUNT_FILE=/etc/demobot/google-service-account.json`.
+Transfiere el JSON por un canal privado e instálalo con propietario `root`,
+grupo `demobot` y permisos `0640`. Comparte solo la hoja del piloto con esa
+cuenta de servicio y limita `ALLOWED_CHAT_IDS` a los participantes.
+
+```bash
+sudo -u demobot env DATA_DIR=/var/lib/demobot /opt/demobot/.venv/bin/python -m demobot check
+sudo -u demobot env DATA_DIR=/var/lib/demobot /opt/demobot/.venv/bin/python -m demobot init-sheet
+sudo install -m 0644 deploy/demobot.service /etc/systemd/system/demobot.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now demobot.service
+sudo systemctl status demobot.service --no-pager
+sudo journalctl -u demobot.service -n 50 --no-pager
+```
+
+Tras reiniciar la VM, verifica que el servicio esté activo. Desde un chat
+autorizado, envía `/start`, registra un incidente ficticio que escale y adjunta
+un PDF de prueba. Confirma una sola fila en Sheets, el correo en el buzón y el
+resumen en Telegram. Para respaldar la base SQLite y los adjuntos, detén el
+servicio y copia `/var/lib/demobot` por un medio privado antes de reiniciarlo.

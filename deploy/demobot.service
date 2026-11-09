@@ -1,0 +1,26 @@
+[Unit]
+Description=DemoBot de soporte TI
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=exec
+User=demobot
+Group=demobot
+WorkingDirectory=/opt/demobot
+Environment=DATA_DIR=/var/lib/demobot
+StateDirectory=demobot
+StateDirectoryMode=0700
+ExecStartPre=/opt/demobot/.venv/bin/python -m demobot check
+ExecStart=/opt/demobot/.venv/bin/python -m demobot run
+Restart=on-failure
+RestartSec=15s
+KillSignal=SIGINT
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
