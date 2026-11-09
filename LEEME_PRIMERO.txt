@@ -1,0 +1,23 @@
+DEMOBOT PYTHON - SIN SATURN
+Para Arlim Carrasco
+
+El programa ya esta escrito y tiene pruebas locales. Para recibir mensajes
+reales necesitas completar las conexiones en tu computadora.
+
+1. Extrae TODO el ZIP en una carpeta de tu Windows.
+2. Ejecuta 01_instalar.bat (necesitas Python 3.11 o posterior).
+3. Abre README.md para conectar Telegram, OpenRouter, Google Sheets y correo.
+4. Completa el archivo .env. No compartas sus claves por chat.
+5. Prepara la hoja de Google Sheets siguiendo el punto 5 de README.md.
+6. Ejecuta 02_verificar.bat.
+7. Ejecuta 04_probar_sin_conexiones.bat para comprobar la logica local.
+8. Ejecuta 03_iniciar.bat y prueba el bot desde Telegram.
+
+Usa otro bot de prueba para comenzar. No conectes simultaneamente Saturn
+y este programa al mismo bot de Telegram.
+
+Si quieres que revisemos la instalacion juntos, comparte solo el texto de
+error o una captura sin claves. No envies .env ni la clave privada de Google.
+
+El programa funciona mientras este abierto y tu equipo tenga internet.
+La guia README.md explica las reglas, las pruebas y la recuperacion de errores.

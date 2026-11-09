@@ -1,0 +1,2 @@
+google-auth[requests]>=2.38,<3
+pypdf>=6,<8

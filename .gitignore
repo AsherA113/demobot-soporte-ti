@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+.local-tmp/
+__pycache__/
+*.pyc
+*.log
+data/
+secrets/*
+!secrets/README.txt
